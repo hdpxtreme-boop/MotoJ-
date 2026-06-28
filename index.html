@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoJá - Estabelecimentos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            width: 100%;
+            max-width: 450px;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #2f3542;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: #747d8c;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #57606f;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ced6e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #f8f9fa;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #ff4757;
+            background: #fff;
+        }
+
+        .btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .btn:hover { background-color: #e84118; }
+        
+        .btn-secondary { background-color: #747d8c; }
+        .btn-secondary:hover { background-color: #2f3542; }
+
+        .btn-whatsapp { background-color: #2ed573; }
+        .btn-whatsapp:hover { background-color: #26af5f; }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .resumo-card {
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .resumo-item {
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #ced6e0;
+            padding-bottom: 4px;
+        }
+
+        .resumo-item strong { color: #2f3542; }
+
+        .hero-icon {
+            font-size: 50px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .divisor {
+            text-align: center;
+            margin: 15px 0;
+            color: #a4b0be;
+            font-size: 14px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="page1" class="page active">
+        <div>
+            <h1>MotoJá 🏍️</h1>
+            <p class="subtitle">Conectando seu estabelecimento aos motoboys parceiros.</p>
+            <div class="hero-icon">🏬⚡</div>
+            
+            <form id="formLogin" onsubmit="fazerLogin(event)">
+                <div class="form-group">
+                    <label for="login_usuario">E-mail, Whats ou CPF/CNPJ</label>
+                    <input type="text" id="login_usuario" required placeholder="Digite seu dado de acesso">
+                </div>
+                <div class="form-group">
+                    <label for="login_senha">Senha</label>
+                    <input type="password" id="login_senha" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn">Entrar no Painel</button>
+            </form>
+        </div>
+
+        <div>
+            <div class="divisor">ou se for novo por aqui</div>
+            <button class="btn btn-secondary" onclick="navegar('pageCadastroEmpresa')">Registrar Estabelecimento</button>
+        </div>
+    </div>
+
+    <div id="pageCadastroEmpresa" class="page">
+        <h2>Registrar Estabelecimento</h2>
+        <form id="formEmpresa" onsubmit="salvarEmpresa(event)">
+            <div class="form-group">
+                <label>Nome da Empresa</label>
+                <input type="text" id="emp_nome" required placeholder="Ex: Pizzaria do Bairro">
+            </div>
+            <div class="form-group">
+                <label>CPF ou CNPJ</label>
+                <input type="text" id="emp_documento" required placeholder="00.000.000/0001-00">
+            </div>
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="emp_email" required placeholder="contato@empresa.com">
+            </div>
+            <div class="form-group">
+                <label>Seu Telefone/WhatsApp</label>
+                <input type="tel" id="emp_telefone" required placeholder="(47) 99999-0000">
+            </div>
+            <div class="form-group">
+                <label>Crie uma Senha</label>
+                <input type="password" id="emp_senha" required placeholder="Mínimo 6 caracteres">
+            </div>
+            <button type="submit" class="btn">Salvar Cadastro</button>
+            <button type="button" class="btn btn-secondary" onclick="navegar('page1')">Voltar ao Login</button>
+        </form>
+    </div>
+
+    <div id="page2" class="page">
+        <h2>Dados da Entrega</h2>
+        <form id="formEntrega" onsubmit="avancarParaResumo(event)">
+            <div class="form-group">
+                <label>Cliente / Pedido</label>
+                <input type="text" id="ent_cliente" required placeholder="Ex: Carlos - Pedido #402">
+            </div>
+            
+            <div class="form-group">
+                <label>Escolha o Bairro / Destino</label>
+                <select id="ent_local" required>
+                    <option value="" disabled selected>Clique aqui para escolher da lista...</option>
+                    
+                    <optgroup label="Bairros - Jaraguá do Sul">
+                        <option value="Agua Verde" data-valor="R$ 10,00">Agua Verde - R$ 10,00</option>
+                        <option value="Águas Claras" data-valor="R$ 18,00">Águas Claras - R$ 18,00</option>
+                        <option value="Amizade" data-valor="R$ 12,00">Amizade - R$ 12,00</option>
+                        <option value="Amizade (Após Rotatória)" data-valor="R$ 15,00">Amizade (Após Rotatória) - R$ 15,00</option>
+                        <option value="Amizade (Após Duas Meninas)" data-valor="R$ 18,00">Amizade (Após Duas Meninas) - R$ 18,00</option>
+                        <option value="Barra do Rio Cerro" data-valor="R$ 16,00">Barra do Rio Cerro - R$ 16,00</option>
+                        <option value="Barra do Rio Cerro (Após a Malwee)" data-valor="R$ 18,00">Barra do Rio Cerro (Após a Malwee) - R$ 18,00</option>
+                        <option value="Barra do Rio Molha" data-valor="R$ 10,00">Barra do Rio Molha - R$ 10,00</option>
+                        <option value="Boa Vista" data-valor="R$ 15,00">Boa Vista - R$ 15,00</option>
+                        <option value="Centro" data-valor="R$ 10,00">Centro - R$ 10,00</option>
+                        <option value="Chico de Paulo" data-valor="R$ 13,00">Chico de Paulo - R$ 13,00</option>
+                        <option value="Chico de Paulo (Após a Escola)" data-valor="R$ 18,00">Chico de Paulo (Após a Escola) - R$ 18,00</option>
+                        <option value="Czerniewivz" data-valor="R$ 10,00">Czerniewivz - R$ 10,00</option>
+                        <option value="Centenário" data-valor="R$ 14,00">Centenário - R$ 14,00</option>
+                        <option value="Estrada Nova" data-valor="R$ 15,00">Estrada Nova - R$ 15,00</option>
+                        <option value="Figueira" data-valor="R$ 12,00">Figueira - R$ 12,00</option>
+                        <option value="Figueira (Após Komprão)" data-valor="R$ 15,00">Figueira (Após Komprão) - R$ 15,00</option>
+                        <option value="Jaraguá 84" data-valor="R$ 35,00">Jaraguá 84 - R$ 35,00</option>
+                        <option value="Jaraguá 99" data-valor="R$ 23,00">Jaraguá 99 - R$ 23,00</option>
+                        <option value="Jaraguá Esquerdo" data-valor="R$ 12,00">Jaraguá Esquerdo - R$ 12,00</option>
+                        <option value="J. Esquerdo Após Posto Amizade" data-valor="R$ 15,00">J. Esquerdo Após Posto Amizade - R$ 15,00</option>
+                        <option value="João Pessoa" data-valor="R$ 20,00">João Pessoa - R$ 20,00</option>
+                        <option value="João Pessoa Após Ponte Schroeder" data-valor="R$ 30,00">João Pessoa Após Ponte Schroeder - R$ 30,00</option>
+                        <option value="Morro do Molha" data-valor="R$ 25,00">Morro do Molha - R$ 25,00</option>
+                        <option value="Nereu Ramos" data-valor="R$ 28,00">Nereu Ramos - R$ 28,00</option>
+                        <option value="Nova Brasília" data-valor="R$ 10,00">Nova Brasília - R$ 10,00</option>
+                        <option value="Rau" data-valor="R$ 13,00">Rau - R$ 13,00</option>
+                        <option value="Rau Após Posto" data-valor="R$ 16,00">Rau Após Posto - R$ 16,00</option>
+                        <option value="Ribeirão Cavalo" data-valor="R$ 35,00">Ribeirão Cavalo - R$ 35,00</option>
+                        <option value="Ribeirão Cavalo Braço" data-valor="R$ 45,00">Ribeirão Cavalo Braço - R$ 45,00</option>
+                        <option value="Rio Cerro 1" data-valor="R$ 30,00">Rio Cerro 1 - R$ 30,00</option>
+                        <option value="Rio Cerro 2" data-valor="R$ 45,00">Rio Cerro 2 - R$ 45,00</option>
+                        <option value="Rio da Luz" data-valor="R$ 45,00">Rio da Luz - R$ 45,00</option>
+                        <option value="Santa Luzia" data-valor="R$ 45,00">Santa Luzia - R$ 45,00</option>
+                        <option value="Santo Antonio" data-valor="R$ 30,00">Santo Antonio - R$ 30,00</option>
+                        <option value="São Luis" data-valor="R$ 15,00">São Luis - R$ 15,00</option>
+                        <option value="Tifa Martins" data-valor="R$ 15,00">Tifa Martins - R$ 15,00</option>
+                        <option value="Tifa Monos" data-valor="R$ 28,00">Tifa Monos - R$ 28,00</option>
+                        <option value="Três Rios Norte" data-valor="R$ 20,00">Três Rios Norte - R$ 20,00</option>
+                        <option value="Três Rios do Sul" data-valor="R$ 15,00">Três Rios do Sul - R$ 15,00</option>
+                        <option value="Três Rios do Sul Após Ponte Norte" data-valor="R$ 18,00">Três Rios do Sul Após Ponte Norte - R$ 18,00</option>
+                        <option value="Vila Chartres" data-valor="R$ 40,00">Vila Chartres - R$ 40,00</option>
+                        <option value="Vieiras" data-valor="R$ 15,00">Vieiras - R$ 15,00</option>
+                        <option value="Vila Baependi" data-valor="R$ 10,00">Vila Baependi - R$ 10,00</option>
+                        <option value="Vila Lalau" data-valor="R$ 10,00">Vila Lalau - R$ 10,00</option>
+                        <option value="Vila Lenzi" data-valor="R$ 10,00">Vila Lenzi - R$ 10,00</option>
+                        <option value="Vila Nova" data-valor="R$ 10,00">Vila Nova - R$ 10,00</option>
+                    </optgroup>
+
+                    <optgroup label="Bairros - Guaramirim">
+                        <option value="Avai" data-valor="R$ 28,00">Avai - R$ 28,00</option>
+                        <option value="Amizade (Guaramirim)" data-valor="R$ 27,00">Amizade - R$ 27,00</option>
+                        <option value="Bananal Até 5KM" data-valor="R$ 30,00">Bananal Até 5KM - R$ 30,00</option>
+                        <option value="Bananal Após 5KM Até 10KM" data-valor="R$ 45,00">Bananal Após 5KM Até 10KM - R$ 45,00</option>
+                        <option value="Barro Branco Até Feldmann" data-valor="R$ 30,00">Barro Branco Até Feldmann - R$ 30,00</option>
+                        <option value="Barro Branco Após Feldmann" data-valor="R$ 45,00">Barro Branco Após Feldmann - R$ 45,00</option>
+                        <option value="Caixa D'Água" data-valor="R$ 45,00">Caixa D'Água - R$ 45,00</option>
+                        <option value="Centro (Guaramirim)" data-valor="R$ 25,00">Centro - R$ 25,00</option>
+                        <option value="Corticeira" data-valor="R$ 45,00">Corticeira - R$ 45,00</option>
+                        <option value="Escolinha" data-valor="R$ 30,00">Escolinha - R$ 30,00</option>
+                        <option value="Guamiranga Até 5KM" data-valor="R$ 35,00">Guamiranga Até 5KM - R$ 35,00</option>
+                        <option value="Guamiranga Após 5KM Até 10KM" data-valor="R$ 45,00">Guamiranga Após 5KM Até 10KM - R$ 45,00</option>
+                        <option value="Figueirinha" data-valor="R$ 25,00">Figueirinha - R$ 25,00</option>
+                        <option value="Nova Esperança" data-valor="R$ 25,00">Nova Esperança - R$ 25,00</option>
+                        <option value="Vila Amizade" data-valor="R$ 25,00">Vila Amizade - R$ 25,00</option>
+                        <option value="Schoeder 1" data-valor="R$ 30,00">Schoeder 1 - R$ 30,00</option>
+                        <option value="Recanto Feliz" data-valor="R$ 25,00">Recanto Feliz - R$ 25,00</option>
+                        <option value="Rio Branco" data-valor="R$ 25,00">Rio Branco - R$ 25,00</option>
+                        <option value="Rio Branco Após BR 108 Até 5KM" data-valor="R$ 35,00">Rio Branco Após BR 108 Até 5KM - R$ 35,00</option>
+                    </optgroup>
+
+                    <optgroup label="Cidades até o Centro">
+                        <option value="Blumenau" data-valor="R$ 120,00">Blumenau - R$ 120,00</option>
+                        <option value="Corupá" data-valor="R$ 50,00">Corupá - R$ 50,00</option>
+                        <option value="Joinville" data-valor="R$ 100,00">Joinville - R$ 100,00</option>
+                        <option value="Massaranduba" data-valor="R$ 50,00">Massaranduba - R$ 50,00</option>
+                        <option value="Schroeder" data-valor="R$ 30,00">Schroeder - R$ 30,00</option>
+                        <option value="Schroeder 1 (Cidade)" data-valor="R$ 30,00">Schroeder 1 - R$ 30,00</option>
+                        <option value="Schroeder 3" data-valor="R$ 40,00">Schroeder 3 - R$ 40,00</option>
+                        <option value="São Bento" data-valor="R$ 160,00">São Bento - R$ 160,00</option>
+                        <option value="Pomerode" data-valor="R$ 75,00">Pomerode - R$ 75,00</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Endereço Detalhado (Rua, Número, Referência)</label>
+                <textarea id="ent_endereco" required placeholder="Ex: Rua das Flores, 123 - Próximo ao Mercado"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Forma de Pagamento</label>
+                <select id="ent_pagamento" required>
+                    <option value="PIX">PIX</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Ver Resumo</button>
+            <button type="button" class="btn btn-secondary" onclick="deslogar()">Sair da Conta</button>
+        </form>
+    </div>
+
+    <div id="page3" class="page">
+        <h2>Confirmar Pedido</h2>
+        <p class="subtitle">A mensagem será copiada automaticamente. Ao abrir a lista, selecione o seu grupo e cole o texto!</p>
+        
+        <div class="resumo-card" id="resumoConteudo"></div>
+
+        <div>
+            <button class="btn btn-whatsapp" onclick="solicitarMotoboy()">🚀 Compartilhar no Grupo</button>
+            <button class="btn btn-secondary" onclick="navegar('page2')">Editar Dados</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let dadosEmpresa = {};
+    let dadosEntrega = {};
+
+    function navegar(idPagina) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(idPagina).classList.add('active');
+    }
+
+    function fazerLogin(e) {
+        e.preventDefault();
+        const usuarioInserido = document.getElementById('login_usuario').value.trim();
+        const senhaInserida = document.getElementById('login_senha').value;
+
+        const dadosSalvos = localStorage.getItem('dadosEmpresa_motoja');
+
+        if (dadosSalvos) {
+            dadosEmpresa = JSON.parse(dadosSalvos);
+            
+            if ((usuarioInserido === dadosEmpresa.email || 
+                 usuarioInserido === dadosEmpresa.telefone.replace(/\D/g, "") || 
+                 usuarioInserido === dadosEmpresa.telefone || 
+                 usuarioInserido === dadosEmpresa.documento) && 
+                senhaInserida === dadosEmpresa.senha) {
+                
+                navegar('page2');
+            } else {
+                alert('Usuário ou senha incorretos para esta empresa cadastrada localmente.');
+            }
+        } else {
+            alert('Nenhum estabelecimento cadastrado neste aparelho ainda. Clique em "Registrar Estabelecimento" abaixo.');
+        }
+    }
+
+    function salvarEmpresa(e) {
+        e.preventDefault();
+        dadosEmpresa = {
+            nome: document.getElementById('emp_nome').value,
+            documento: document.getElementById('emp_documento').value,
+            email: document.getElementById('emp_email').value,
+            telefone: document.getElementById('emp_telefone').value,
+            senha: document.getElementById('emp_senha').value
+        };
+        localStorage.setItem('dadosEmpresa_motoja', JSON.stringify(dadosEmpresa));
+        alert('Estabelecimento registrado com sucesso!');
+        navegar('page2');
+    }
+
+    function deslogar() {
+        document.getElementById('login_senha').value = '';
+        navegar('page1');
+    }
+
+    function avancarParaResumo(e) {
+        e.preventDefault();
+        
+        const selectLocal = document.getElementById('ent_local');
+        if(!selectLocal.value) {
+            alert('Por favor, selecione um bairro da lista.');
+            return;
+        }
+
+        const textoOpcao = selectLocal.options[selectLocal.selectedIndex].text;
+        const localSelecionado = textoOpcao.split(' - R$')[0]; 
+        const valorEntrega = selectLocal.options[selectLocal.selectedIndex].getAttribute('data-valor');
+
+        dadosEntrega = {
+            cliente: document.getElementById('ent_cliente').value,
+            endereco: document.getElementById('ent_endereco').value,
+            local: localSelecionado,
+            valor: valorEntrega,
+            pagamento: document.getElementById('ent_pagamento').value
+        };
+
+        const htmlResumo = `
+            <div class="resumo-item"><strong>Empresa:</strong> ${dadosEmpresa.nome}</div>
+            <div class="resumo-item"><strong>Contato:</strong> ${dadosEmpresa.telefone}</div>
+            <div class="resumo-item"><strong>Pedido/Cliente:</strong> ${dadosEntrega.cliente}</div>
+            <div class="resumo-item"><strong>Bairro/Região:</strong> ${dadosEntrega.local}</div>
+            <div class="resumo-item"><strong>Endereço:</strong> ${dadosEntrega.endereco}</div>
+            <div class="resumo-item"><strong>Taxa Motoboy:</strong> ${dadosEntrega.valor}</div>
+            <div class="resumo-item"><strong>Forma de Pagto:</strong> ${dadosEntrega.pagamento}</div>
+        `;
+        document.getElementById('resumoConteudo').innerHTML = htmlResumo;
+        navegar('page3');
+    }
+
+    function solicitarMotoboy() {
+        const telLimpoEmpresa = dadosEmpresa.telefone.replace(/\D/g, "");
+
+        // Texto que o motoboy enviará para a empresa ao aceitar
+        const textoRespostaMotoboy = `Fui! Estou indo buscar a corrida de *${dadosEntrega.cliente}* da empresa *${dadosEmpresa.nome}*!`;
+        const linkAceitar = `https://wa.me/${telLimpoEmpresa}?text=${encodeURIComponent(textoRespostaMotoboy)}`;
+
+        // Mensagem estruturada intuitiva
+        const mensagemFinal = `⚡ *NOVA CORRIDA DISPONÍVEL!* ⚡\n\n` +
+                              `🏪 *De:* ${dadosEmpresa.nome}\n` +
+                              `📍 *Para o Bairro:* ${dadosEntrega.local}\n` +
+                              `🗺️ *Endereço:* ${dadosEntrega.endereco}\n\n` +
+                              `💰 *VALOR DA TAXA:* ${dadosEntrega.valor}\n` +
+                              `💳 *Forma de Pgto:* ${dadosEntrega.pagamento}\n` +
+                              `📦 *Ref:* ${dadosEntrega.cliente}\n\n` +
+                              `👇 *CLIQUE NO LINK ABAIXO PARA PEGAR:* \n` +
+                              `🟢 ${linkAceitar}\n\n` +
+                              `_(O primeiro que clicar e mandar a mensagem no privado garante a vaga!)_`;
+
+        // Copia automaticamente o texto completo para o celular/computador do estabelecimento
+        navigator.clipboard.writeText(mensagemFinal).then(() => {
+            // Usa a API oficial de compartilhamento do WhatsApp. 
+            // Ela força a abertura do WhatsApp e injeta o texto na conversa que você escolher (o grupo).
+            const linkCompartilhar = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemFinal)}`;
+            window.open(linkCompartilhar, '_blank');
+        }).catch(err => {
+            // Fallback caso a cópia falhe
+            const linkCompartilhar = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemFinal)}`;
+            window.open(linkCompartilhar, '_blank');
+        });
+    }
+
+    window.onload = function() {
+        const dadosSalvos = localStorage.getItem('dadosEmpresa_motoja');
+        if(dadosSalvos) {
+            const dados = JSON.parse(dadosSalvos);
+            document.getElementById('login_usuario').value = dados.email;
+        }
+    }
+</script>
+
+</body>
+</html>
